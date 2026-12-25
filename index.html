@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Classement</title>
+<style>
+  body { margin: 0; background: transparent; font-family: Arial, sans-serif; color: #fff; }
+  .wrap { display: flex; gap: 12px; padding: 12px; width: 1280px; }
+  .card { flex: 1; background: rgba(20, 20, 28, 0.85); border-radius: 10px; padding: 10px 12px; }
+  h2 { margin: 0 0 8px; font-size: 16px; text-align: center; color: #ffd166; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  td { padding: 4px 2px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  td.val { text-align: right; color: #9be7ff; }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+  const data = {
+    temps:    [{ name: "pseudo1", value: "120 h" }, { name: "pseudo2", value: "98 h" }],
+    fidelite: [{ name: "pseudo3", value: "45 lives" }],
+    subs:     [{ name: "pseudo4", value: "12" }],
+    messages: [{ name: "pseudo5", value: "3500" }],
+    dons:     [{ name: "pseudo6", value: "80 €" }]
+  };
+  const cats = [
+    { key: "temps", title: "Temps" },
+    { key: "fidelite", title: "Fidélité" },
+    { key: "subs", title: "Subs" },
+    { key: "messages", title: "Messages" },
+    { key: "dons", title: "Dons" }
+  ];
+  const wrap = document.getElementById("wrap");
+  cats.forEach(cat => {
+    const rows = (data[cat.key] || []).map(r =>
+      `<tr><td>${r.name}</td><td class="val">${r.value}</td></tr>`).join("");
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `<h2>${cat.title}</h2><table>${rows}</table>`;
+    wrap.appendChild(card);
+  });
+</script>
+</body>
+</html>
